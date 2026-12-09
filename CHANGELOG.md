@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+- Picks up sudoku-common 1.15.0: a Records screen (puzzles solved, best
+  times, streaks), Daily Challenge solves counted, and the shared Display
+  setting (larger digits, thicker lines, controls on the left in landscape).
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
