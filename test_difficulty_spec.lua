@@ -29,13 +29,17 @@ local GAME   = "Kropki Sudoku"
 local LEVELS = Mod.LEVELS
 local GEN = Mod.GEN_LEVEL
 -- seeds per level; max_secs is a generous bound for plain Lua 5.5 with the
--- bit shim (the worst grid measured 2026-11-09 is ~10x below it).
+-- bit shim, which is far slower here than the device's LuaJIT. Measured
+-- 2026-12-09: the worst grid, consecutive Hard, takes ~7.8 s on the Mac
+-- under Lua 5.5 (the old 8 s bound failed 2 runs out of 4), while under
+-- the emulator's LuaJIT every Hard grid takes 0.02-0.26 s (about 6 s at
+-- most on a Kobo Aura, behind the generation progress bar).
 -- One "shape" per rule (board.lua, RULES): under "full" and "consecutive"
 -- a missing dot is a clue too.
 local SHAPES = {
-    { id = "9x9", seeds = 8, max_secs = 6 },
-    { id = "9x9 full", rule = "full", seeds = 8, max_secs = 8 },
-    { id = "9x9 consecutive", rule = "consecutive", seeds = 8, max_secs = 8 },
+    { id = "9x9", seeds = 8, max_secs = 8 },
+    { id = "9x9 full", rule = "full", seeds = 8, max_secs = 12 },
+    { id = "9x9 consecutive", rule = "consecutive", seeds = 8, max_secs = 16 },
 }
 local function newBoard(shape)
     local b = Mod.KropkiBoard:new()
